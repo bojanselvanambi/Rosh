@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flow Lab · NSE equity research</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#192e2f;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}header{background:#102f31;color:white}main,header>div{max-width:1220px;margin:auto;padding:22px 4%}header>div,.row,.tabs,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}b.logo{font-size:21px;letter-spacing:-1px}b.logo span{color:#8be2be}small,.muted,th{color:#567071}header small{color:#c6e1de}h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.5px}h2{font-size:19px;letter-spacing:-.5px}section,.metrics{border:1px solid #d6deda;background:white;border-radius:12px;padding:21px;margin:18px 0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.metrics b{font-size:26px;display:block;font-weight:600;letter-spacing:-1px}.tabs,.tools{justify-content:flex-start}.tabs{border-bottom:1px solid #d3ddd8;margin-top:16px;gap:20px}button,input,select{font:inherit;color:inherit;padding:8px 12px;background:white;border:1px solid #cedad7;border-radius:7px;cursor:pointer}.tabs button{background:none;border:0;border-radius:0;border-bottom:3px solid transparent;padding:9px 0;color:#546765}.tabs button.active{color:#00695b;border-color:#00846e;font-weight:600}canvas{width:100%;height:280px;display:block;margin-top:16px}.notice{color:#804b1b;background:#ffedd2;border-radius:7px;font-size:13px;padding:6px 12px;font-weight:600}.scroll{overflow:auto;max-height:540px;margin-top:14px}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}th,td{padding:10px 12px;border-bottom:1px solid #e7ede9}th{position:sticky;top:0;background:#f5f8f6;font-size:13px}tr:hover{background:#f0faf6}th:first-child,td:first-child{text-align:left}.pos{color:#00745f}.neg{color:#b13e28}.legend{font-size:13px;display:flex;gap:20px;flex-wrap:wrap}.legend b:before{content:"";display:inline-block;width:15px;border-top:3px solid;margin:0 6px 4px 0}li{margin:6px 0}section p{margin-top:10px}.tools{margin:14px 0}a{color:#00695b}footer{color:#526c6b;font-size:13px}input{max-width:180px}#readout{min-height:24px;font-size:14px}.chart{padding-bottom:12px}@media(max-width:720px){.metrics{grid-template-columns:1fr 1fr}.tabs{gap:10px;font-size:14px}section{padding:13px}.metrics b{font-size:21px}header>div{padding:14px}canvas{height:230px}}
+</style>
+<header><div><b class="logo"><span>∿</span> Flow Lab</b><small>NSE &nbsp; / &nbsp; CASH EQUITIES &nbsp; / &nbsp; FLOW-001</small></div></header>
+<main>
+<div class="row"><h1>Delivery &amp; relative strength</h1><span class="notice" id="gate"></span></div>
+<p class="muted" id="period"></p>
+<nav class="tabs"><button class="active">Overview</button><button>Signal explorer</button><button>Simulated orders</button><button>Validation</button></nav>
+<article>
+<div class="metrics" id="metrics"></div>
+<section class="chart">
+<div class="row"><h2>Portfolio return</h2><div class="legend"><b style="color:#007e6b">Flow</b><b style="color:#c27524">Volume</b><b style="color:#5164ad">Nifty 500 price</b></div></div>
+<canvas id="chart" aria-label="Cumulative portfolio and price index returns"></canvas><div id="readout"></div>
+<p class="muted">Portfolios include simulated costs and idle cash. The index shows full market exposure and excludes dividends.</p>
+</section>
+<section><h2>What each filter adds</h2><div class="scroll" id="variants"></div><p class="muted">All four require a return above the Nifty 500. Flow requires both volume and delivery percentage above their prior 20-session medians.</p></section>
+</article>
+<article hidden><section><h2>Point-in-time universe</h2><div class="tools"><select aria-label="Session" id="date"></select><input id="symbol" placeholder="Find a symbol" aria-label="Symbol"><label><input type="checkbox" checked id="flag"> Signals only</label><span class="muted" id="count"></span></div><div id="universe" class="scroll"></div><p class="muted">Multiples compare each observation with its own trailing median. Excess is the return above the index. A dash indicates no eligible match.</p></section></article>
+<article hidden><section><h2>Cash ledger</h2><div class="tools"><select id="side" aria-label="Order type"><option>All</option><option>BUY</option><option>SELL</option><option>MISS</option><option>CARRY</option></select><input id="stock" placeholder="Find a symbol" aria-label="Order symbol"><a href="orders.csv">Full CSV</a></div><div class="scroll" id="orders"></div><p class="muted">EOD proxies only. Charges include modeled spread and slippage. Realized P&amp;L includes both sides.</p></section></article>
+<article hidden><section><h2>Paper trial checks</h2><ul id="reasons"></ul><p id="threshold"></p></section>
+<section><h2>Matched five-session returns</h2><div class="scroll" id="folds"></div><p>Lift is the average daily difference between matched signals and controls after costs. The gap occurs before entry. Pending matches are reported separately.</p><p class="muted">The circular block bootstrap requires two full blocks. A dash means insufficient data.</p></section>
+<section><h2>Held-out cost sensitivity</h2><div id="stress" class="scroll"></div><p class="muted">Multiplier applies to half-spread and slippage on both sides. The comparison uses the same assumptions for each matched stock.</p></section>
+<section><h2>Source checks</h2><p id="quality"></p><p><a href="exclusions.csv">Data quality log</a> · <a href="pairs.csv">Matched events</a> · <a href="manifest.json">Run manifest</a></p></section></article>
+<footer>Local research replay · Simulated fills only · No broker connection</footer>
+</main>
+<script>
+const data=/*REPORT*/;
+const {summary:s,curves:c,cfg}=data, path=c.Flow, last=path.at(-1);
+const el=id=>document.getElementById(id);
+const pct=x=>x==null?'—':(x*100).toFixed(2)+'%';
+const bp=x=>x==null?'—':(x*10000).toFixed(1)+' bp';
+const money=x=>x===''?'—':Number(x).toLocaleString('en-IN',{maximumFractionDigits:2});
+function node(type,txt,parent){const n=document.createElement(type);n.textContent=txt;parent.append(n);return n}
+function table(id,cols,rows){
+ const root=el(id);root.replaceChildren();
+ const t=node('table','',root),h=node('tr','',node('thead','',t));
+ cols.forEach(x=>node('th',x,h));const body=node('tbody','',t);
+ for(const row of rows){const tr=node('tr','',body);row.forEach(x=>node('td',x,tr))}
+ if(!rows.length)node('p','No matching rows',root)
+}
+el('period').textContent=(s.mode==='sample'?'Exploratory sample':s.mode)+'  ·  '+path[0].day+' to '+last.day+'  ·  '+path.length+' sessions';
+el('gate').textContent=s.reasons.length?'Paper trial blocked':'Ready for paper review';
+for(const [label,value] of [['Flow net return',pct(last.nav/cfg.capital-1)],['Worst drawdown',pct(Math.min(...path.map(r=>r.drawdown)))],['Matched lift',bp(s.overall.lift)],['Completed pairs',money(s.overall.pairs)]]){
+ let box=node('div','',el('metrics'));node('small',label,box);node('b',value,box)
+}
+table('variants',['Filters','Net return','Worst drawdown','Final NAV (₹)','Cash weight'],Object.entries(c).map(([name,rows])=>{
+ const r=rows.at(-1);return [name,pct(r.nav/cfg.capital-1),pct(Math.min(...rows.map(x=>x.drawdown))),money(r.nav),pct(r.cash/r.nav)]
+}));
+function read(i){el('readout').textContent=path[i].day+'  ·  Flow '+pct(path[i].nav/cfg.capital-1)+'  ·  Volume '+pct(c.Volume[i].nav/cfg.capital-1)+'  ·  Index '+pct(path[i].benchmark)}
+function draw(){
+ const cv=el('chart'),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+ const dpi=devicePixelRatio||1;cv.width=w*dpi;cv.height=h*dpi;
+ const g=cv.getContext('2d');g.scale(dpi,dpi);
+ const lines=[path.map(r=>r.nav/cfg.capital-1),c.Volume.map(r=>r.nav/cfg.capital-1),path.map(r=>r.benchmark)];
+ const max=Math.max(.001,...lines.flat()),min=Math.min(-.001,...lines.flat());
+ const x=i=>55+(w-74)*i/Math.max(1,path.length-1),y=v=>14+(h-48)*(max-v)/(max-min);
+ g.fillStyle='#54716e';g.font='12px system-ui';
+ for(let i=0;i<=4;i++){let v=min+(max-min)*i/4;g.fillText((v*100).toFixed(1)+'%',0,y(v)+4);g.strokeStyle='#e0e9e6';g.beginPath();g.moveTo(55,y(v));g.lineTo(w-16,y(v));g.stroke()}
+ const steps=Math.min(path.length,Math.max(2,Math.floor(w/120)));
+ for(let i=0;i<steps;i++){let k=Math.round((path.length-1)*i/Math.max(1,steps-1));g.fillText(path[k].day.slice(5),x(k)-17,h-7)}
+ lines.forEach((line,j)=>{g.strokeStyle=['#007e6b','#c27524','#5164ad'][j];g.lineWidth=2.5;g.beginPath();line.forEach((v,i)=>g.lineTo(x(i),y(v)));g.stroke()});
+ cv.onpointermove=e=>read(Math.max(0,Math.min(path.length-1,Math.round((e.offsetX-55)/(w-74)*(path.length-1)))));
+ read(path.length-1)
+}
+window.addEventListener('resize',draw);draw();
+for(const day of Object.keys(data.signals).reverse())node('option',day,el('date'));
+function signals(){
+ const rows=data.signals[el('date').value],symbols=new Map(rows.map(x=>[x.id,x.symbol]));
+ const out=rows.filter(x=>(!el('flag').checked||x.signal==='1')&&x.symbol.includes(el('symbol').value.toUpperCase()));
+ el('count').textContent=out.length+' / '+rows.length;
+ table('universe',['Symbol','Volume','Delivery','Excess','Sector','Signal','Control'],out.map(x=>[x.symbol,x.rvol.toFixed(2)+'×',x.rdel.toFixed(2)+'×',pct(x.excess),x.sector,x.signal==='1'?'Yes':'—',symbols.get(x.control)||'—']))
+}
+function orders(){
+ const out=data.orders.filter(r=>(el('side').value==='All'||r[3]===el('side').value)&&r[2].includes(el('stock').value.toUpperCase())).reverse();
+ table('orders',['Session','Symbol','Side','Shares','Price ₹','Costs ₹','Realized ₹','Detail'],out.map(r=>[r[0],r[2],r[3],money(r[4]),money(r[5]),money(r[6]),money(r[7]),r[8]]))
+}
+for(const id of ['date','flag','symbol'])el(id).oninput=signals;
+for(const id of ['side','stock'])el(id).oninput=orders;
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{
+ document.querySelectorAll('article').forEach((a,j)=>a.hidden=j!==i);
+ document.querySelectorAll('nav button').forEach((a,j)=>a.classList.toggle('active',j===i));
+ [draw,signals,orders,()=>{}][i]()
+});
+s.reasons.forEach(reason=>node('li',reason,el('reasons')));
+el('threshold').textContent='Minimum '+cfg.minimum_days+' held-out signal dates, lift above '+cfg.hurdle_bps+' bp and a positive lower 95% bound. Block size '+cfg.block_days+' dates.';
+table('folds',['Period','Dates','Pairs','Pending','Gap','Lift','95% interval'],Object.entries({...s.folds,Overall:s.overall}).map(([k,v])=>[k,v.days,v.pairs,v.unresolved,pct(v.gap),bp(v.lift),v.interval.map(bp).join(' to ')]));
+table('stress',['Friction','Signal dates','Matched lift'],Object.entries(s.stress).sort((a,b)=>a[0]-b[0]).map(([k,v])=>[k+'×',v.days,bp(v.lift)]));
+el('quality').textContent=money(s.quality_flags)+' flagged rows. Unknown sectors share one exposure cap. Review complex corporate actions and historical file timing before interpreting results.';
+</script>
+</html>

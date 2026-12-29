@@ -1,0 +1,31 @@
+{
+  "strategy": "FLOW-001",
+  "warmup": 120,
+  "universe": 500,
+  "hold": 5,
+  "capital": 1000000,
+  "daily_cap": 0.20,
+  "stock_cap": 0.05,
+  "sector_cap": 0.25,
+  "participation": 0.001,
+  "start": "2026-10-01",
+  "holdout": "2026-12-01",
+  "hurdle_bps": 10,
+  "block_days": 10,
+  "bootstrap_draws": 2000,
+  "minimum_days": 120,
+  "fees": [
+    {
+      "from": "2026-05-01",
+      "brokerage_rupees": 0,
+      "dp_rupees": 15.34,
+      "exchange_bps": 0.307,
+      "sebi_bps": 0.01,
+      "gst": 0.18,
+      "stamp_buy_bps": 1.5,
+      "stt_bps": 10,
+      "half_spread_bps": 3,
+      "slippage_bps": 5
+    }
+  ]
+}

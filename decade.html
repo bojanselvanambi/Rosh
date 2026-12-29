@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flow Lab · Ten-year replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#163234;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}header{background:#102f31;color:white}main,header>div{max-width:1220px;margin:auto;padding:19px 4%}header>div,.row,.legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header b{font-size:21px;letter-spacing:-1px}header small{color:#c6e1de}h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.4px}h2{font-size:20px;letter-spacing:-.5px}section,.metrics{border:1px solid #d7dfda;background:#fff;border-radius:12px;padding:21px;margin:18px 0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.metrics strong{font-size:26px;display:block;font-weight:600;letter-spacing:-.7px}.muted,small,th{color:#557171}select{font:inherit;color:inherit;padding:8px 10px;background:white;border:1px solid #cedad7;border-radius:7px;max-width:100%}canvas{width:100%;height:305px;display:block;margin-top:14px}.notice{color:#804b1b;background:#ffedd2;border-radius:7px;font-size:13px;padding:6px 12px;font-weight:600}.scroll{overflow:auto;margin-top:12px}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}th,td{padding:10px 12px;border-bottom:1px solid #e7ede9}th{background:#f5f8f6;font-size:13px}tr:hover{background:#f0faf6}th:first-child,td:first-child{text-align:left}.neg{color:#b03c28}.pos{color:#00745f}.legend{font-size:14px;justify-content:start}.legend label{cursor:pointer}section p{margin-top:10px}a{color:#00695b}#readout{font-size:14px}button{cursor:pointer}#group{margin:8px 0}details{margin-top:10px}summary{cursor:pointer;font-weight:600}.links{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:740px){.metrics{grid-template-columns:1fr 1fr}.metrics strong{font-size:21px}section{padding:13px}canvas{height:230px}}
+</style>
+<header><div><b>∿ Flow Lab</b><small>NSE &nbsp; / &nbsp; EQUITIES &nbsp; / &nbsp; FLOW-001</small></div></header>
+<main>
+<div class="row"><h1>Ten-year delivery study</h1><span class="notice">Research only · Paper trial blocked</span></div>
+<p id="period" class="muted"></p>
+<div class="row"><select id="group" aria-label="Run"><option value="base">Original rules · unknown sectors</option><option value="proxy">Sensitivity · sector index correlations</option></select></div>
+<p class="muted" id="assumptions"></p>
+<div class="metrics" id="metrics"></div>
+<section><h2>Growth of ₹10 lakh</h2>
+<div class="legend" id="legend"></div>
+<canvas id="chart" aria-label="Portfolio return over ten years"></canvas><div id="readout"></div>
+<p class="muted">Cumulative returns include idle cash. Gross and cost scenarios each rerun position sizing. The Nifty 500 price index excludes dividends and has full market exposure.</p></section>
+<section><h2>Where the money went</h2><div class="scroll" id="costs"></div><p id="charge"></p>
+<p class="muted">The fee model assumes zero delivery brokerage, dated levies, an estimated DP charge per sale and 8 basis points of execution cost per side. The stress run doubles execution cost. Personal taxes are excluded.</p></section>
+<section><h2>Did the delivery filter help?</h2><div class="scroll" id="events"></div><p id="evidence"></p>
+<p class="muted">Each matched event uses a fixed ₹50,000 ticket. A missed entry keeps cash. Daily averages receive equal weight. Intervals resample ten consecutive signal dates. The review exclusion is a retrospective diagnostic.</p></section>
+<section><h2>Calendar-year performance</h2><div class="scroll" id="annual"></div><p class="muted">Returns use continuous portfolio values. The first and last calendar years are partial. Matched lift measures five-session returns, in basis points.</p></section>
+<section><h2>Data and execution checks</h2><p id="quality"></p><p id="stale"></p>
+<details><summary>How to read these results</summary>
+<p>Trading-day rankings use historical EQ listings with 120 prior consecutive observations. A signal requires above-median volume and delivery percentage over the prior 20 sessions and a return above the index. The matched comparison uses other outperformers with elevated volume and lower delivery participation. The portfolio opens on the following session and targets the fifth session’s close.</p>
+<p>Historical EOD prices are fill proxies. Band checks are estimates. Suspended or absent shares carry their last mark until an exit becomes possible. Some corporate entitlements and delisting settlements remain unresolved. Results are exploratory.</p></details>
+<p class="links"><a href="coverage.csv">Daily coverage</a><a href="issues.csv">Data flags</a><a id="holds">Holding reviews</a><a id="orders">Simulated orders</a><a id="pairs">Matched events</a><a href="results.json">Results</a><a href="manifest.json">Manifest</a></p>
+</section></main>
+<script>
+const D=/*RESULTS*/;
+const e=id=>document.getElementById(id);
+const pct=x=>x==null?'—':(100*x).toFixed(2)+'%';
+const money=x=>'₹'+Math.round(x).toLocaleString('en-IN');
+const bp=x=>x==null?'—':(x*10000).toFixed(1)+' bp';
+const fmt=x=>x.toLocaleString('en-IN');
+function node(tag,value,parent){let z=document.createElement(tag);z.textContent=value;parent.append(z);return z}
+function table(id,cols,rows){
+ let root=e(id);root.replaceChildren();let t=node('table','',root);
+ let h=node('tr','',node('thead','',t));cols.forEach(s=>node('th',s,h));
+ const body=node('tbody','',t);
+ for(const row of rows){let tr=node('tr','',body);for(const v of row){let td=node('td',v,tr);if(String(v).startsWith('-'))td.className='neg'}}
+}
+const colors={Flow:'#007462',Volume:'#ad6525',Gross:'#4657b2',ChargesOnly:'#7d4699',DoubleFriction:'#bf3439',Index:'#485d64'};
+const names={Flow:'Flow net',Volume:'Volume net',Gross:'Flow gross',ChargesOnly:'Fees & taxes only',DoubleFriction:'2× friction',Index:'Nifty 500'};
+for(const [key,name] of Object.entries(names)){
+ let label=node('label','',e('legend'));let c=node('input','',label);c.type='checkbox';c.value=key;c.checked=['Flow','Gross','Volume'].includes(key);
+ label.style.color=c.style.accentColor=colors[key];c.onchange=draw;label.append(name)
+}
+function draw(){
+ const c=e('chart'), w=c.clientWidth,h=c.clientHeight,dpi=window.devicePixelRatio||1;
+ c.width=dpi*w;c.height=dpi*h;const g=c.getContext('2d');g.scale(dpi,dpi);
+ const series=D.curves[e('group').value], keys=[...document.querySelectorAll('input:checked')].map(n=>n.value);
+ const n=D.dates.length, all=keys.flatMap(k=>series[k]),top=Math.max(.01,...all),low=Math.min(-.01,...all);
+ const x=i=>67+(w-88)*i/(n-1),y=v=>14+(h-48)*(top-v)/(top-low);
+ g.font='12px system-ui';g.fillStyle='#536e6f';
+ for(let j=0;j<=4;j++){const v=low+(top-low)*j/4;g.fillText((100*v).toFixed(1)+'%',0,y(v)+4);g.strokeStyle='#e0e9e6';g.beginPath();g.moveTo(67,y(v));g.lineTo(w-18,y(v));g.stroke()}
+ const step=w<540?3:1;
+ for(let i=1;i<n;i++){const yr=D.dates[i].slice(0,4);if(yr!==D.dates[i-1].slice(0,4)&&(+yr-2017)%step===0)g.fillText(yr,x(i)-12,h-7)}
+ for(let k of keys.reverse()){g.strokeStyle=colors[k];g.lineWidth=1.75;g.beginPath();series[k].forEach((v,i)=>g.lineTo(x(i),y(v)));g.stroke()}
+ const read=i=>e('readout').textContent=[D.dates[i],...keys.map(k=>names[k]+' '+pct(series[k][i]))].join('   ·   ');
+ c.onpointermove=ev=>read(Math.max(0,Math.min(n-1,Math.round((ev.offsetX-67)/(w-88)*(n-1)))));read(n-1)
+}
+function render(){
+ const group=e('group').value, r=D[group], a=D.audit[group], f=r.Flow;
+ e('period').textContent=D.start+' to '+D.end+' · '+fmt(D.sessions)+' trading sessions · '+D.warmup+' warm-up sessions';
+ e('assumptions').textContent=group==='base'?'Unknown sectors share one 25% capital cap. Matches lack an industry control.':'Each stock is grouped by its strongest prior 60-session correlation with a sector index after subtracting the market return. These groups are proxies.';
+ e('metrics').replaceChildren();
+ for(let [s,v] of [['Ending value',money(f.end_nav)],['Flow net return',pct(f.net_return)],['Worst drawdown',pct(f.worst_drawdown)],['Five-session lift',bp(r.matched.lift)]]){
+ let b=node('div','',e('metrics'));node('small',s,b);node('strong',v,b)}
+ draw();
+ table('costs',['Simulation','End value','Return','Max drawdown','Mean invested','Total costs'],['Gross','ChargesOnly','Flow','DoubleFriction','Volume'].map(k=>[names[k],money(r[k].end_nav),pct(r[k].net_return),pct(r[k].worst_drawdown),pct(r[k].mean_invested),money(r[k].costs)]));
+ e('charge').textContent='Flow net includes '+money(a.dp)+' in DP charges, '+money(a.execution)+' in spread and slippage, and '+money(f.costs-a.dp-a.execution)+' in other fees and levies across '+fmt(f.orders.SELL)+' sales.';
+ table('events',['After-cost comparison','Dates','Mean','95% interval'],[['Flagged tickets',a.signal_ticket],['Control tickets',a.peer_ticket],['Paired difference',r.matched],['2024–25 difference',r.validation],['2024–25 at 2× friction',r.validation.double],['On-time pairs excluding reviews',a.filtered]].map(([name,m])=>[name,m.dates||m.days,bp(m.mean??m.lift),m.interval.map(bp).join(' to ')]));
+ e('evidence').textContent='The 2024–25 portfolios restarted in cash. Flow returned '+pct(r.validation.Flow.net_return)+' and Volume returned '+pct(r.validation.Volume.net_return)+'. The study requires more than 10 bp lift and a positive lower bound.';
+ table('annual',['Year','Gross','Flow net','Volume net','Nifty 500','Matched pairs','Lift'],r.annual.map(x=>[x.year,pct(x.Gross),pct(x.Flow),pct(x.Volume),pct(x.Nifty500),fmt(x.pairs),bp(x.lift)]));
+ e('quality').textContent=fmt(D.missing_delivery)+' delivery rows quarantined. '+D.reviews+' action descriptions require review. '+a.reviews+' holdings checks flagged an action or unusual move. '+fmt(r.matched.unresolved)+' pairs lack a comparable exit within their fold.';
+ e('stale').textContent=fmt(f.stale_dates)+' sessions had at least one stale mark. Ending value includes '+money(f.open_value)+' in open holdings, of which '+money(f.stale_value)+' had no final-day quote. Valuing those missing quotes at zero would leave '+money(f.end_nav-f.stale_value)+'.';
+ for(let [id,suffix] of [['holds','exposure_reviews'],['orders','orders'],['pairs','pairs']])e(id).href=group+'_'+suffix+'.csv'
+}
+window.addEventListener('resize',draw);e('group').onchange=render;render();
+</script>
+</html>
