@@ -1,0 +1,218 @@
+{
+  "gates": {
+    "FLOW-001": {
+      "sample": true,
+      "mean_hurdle": false,
+      "positive_lower": false,
+      "profitable": false,
+      "stress_profitable": false,
+      "beats_index": false,
+      "verified_data": false,
+      "independent_future": false
+    },
+    "FLOW-002": {
+      "sample": true,
+      "mean_hurdle": false,
+      "positive_lower": false,
+      "profitable": false,
+      "stress_profitable": false,
+      "beats_index": false,
+      "verified_data": false,
+      "independent_future": false
+    }
+  },
+  "ledger_checks": {
+    "FLOW-001": {
+      "last_purchase": "2019-07-23",
+      "dp_inr": 6739.720000000045,
+      "buy_notional": 7492284.700000005,
+      "mean_ticket": 17027.919772727284,
+      "actual_cost_bp": 47.73678021364929,
+      "break_even_cost_bp": -19.55725200885643
+    },
+    "FLOW-001-gross": {
+      "last_purchase": "2026-12-28",
+      "dp_inr": 0.0,
+      "buy_notional": 46633358.27000005,
+      "mean_ticket": 21569.545915818708,
+      "actual_cost_bp": 0.0,
+      "break_even_cost_bp": 9.656308631962482
+    },
+    "FLOW-001-stress": {
+      "last_purchase": "2018-09-27",
+      "dp_inr": 5600.660000000035,
+      "buy_notional": 6129200.700000001,
+      "mean_ticket": 16655.436684782613,
+      "actual_cost_bp": 63.86295678612506,
+      "break_even_cost_bp": -17.563627831602897
+    },
+    "FLOW-001-strict": {
+      "last_purchase": "2019-06-18",
+      "dp_inr": 6478.940000000042,
+      "buy_notional": 7314066.300000005,
+      "mean_ticket": 17290.936879432636,
+      "actual_cost_bp": 47.596613906495705,
+      "break_even_cost_bp": -21.12955962677015
+    },
+    "FLOW-001-no-floor": {
+      "last_purchase": "2026-12-24",
+      "dp_inr": 33611.1100000001,
+      "buy_notional": 14962882.859999977,
+      "mean_ticket": 6807.499026387614,
+      "actual_cost_bp": 61.06254095620061,
+      "break_even_cost_bp": 3.453211555784325
+    },
+    "FLOW-001-reserve": {
+      "last_purchase": "2019-06-17",
+      "dp_inr": 4747.470000000025,
+      "buy_notional": 4975425.9,
+      "mean_ticket": 15895.929392971248,
+      "actual_cost_bp": 48.218122947331466,
+      "break_even_cost_bp": -52.24989884785532
+    },
+    "Volume": {
+      "last_purchase": "2018-09-21",
+      "dp_inr": 5433.480000000033,
+      "buy_notional": 5755655.800000002,
+      "mean_ticket": 16077.250837988831,
+      "actual_cost_bp": 48.13211269907988,
+      "break_even_cost_bp": -42.64049285226534
+    },
+    "Volume-gross": {
+      "last_purchase": "2019-07-30",
+      "dp_inr": 0.0,
+      "buy_notional": 9401464.000000007,
+      "mean_ticket": 17805.803030303043,
+      "actual_cost_bp": 0.0,
+      "break_even_cost_bp": -54.78045759681683
+    },
+    "Volume-stress": {
+      "last_purchase": "2018-07-11",
+      "dp_inr": 4880.850000000028,
+      "buy_notional": 5160170.999999999,
+      "mean_ticket": 16025.375776397512,
+      "actual_cost_bp": 64.13797746884494,
+      "break_even_cost_bp": -34.27589899637061
+    },
+    "Volume-strict": {
+      "last_purchase": "2018-09-21",
+      "dp_inr": 5418.140000000033,
+      "buy_notional": 5742615.3,
+      "mean_ticket": 16085.757142857143,
+      "actual_cost_bp": 48.12666080090074,
+      "break_even_cost_bp": -42.71694814730142
+    },
+    "Volume-no-floor": {
+      "last_purchase": "2026-12-28",
+      "dp_inr": 31707.780000000283,
+      "buy_notional": 11478373.900000004,
+      "mean_ticket": 5531.7464578313275,
+      "actual_cost_bp": 66.21483514224461,
+      "break_even_cost_bp": -17.08281170384254
+    },
+    "Volume-reserve": {
+      "last_purchase": "2018-09-21",
+      "dp_inr": 5433.480000000033,
+      "buy_notional": 5755655.800000002,
+      "mean_ticket": 16077.250837988831,
+      "actual_cost_bp": 48.13211269907988,
+      "break_even_cost_bp": -42.64049285226534
+    },
+    "FLOW-002": {
+      "last_purchase": "2019-05-13",
+      "dp_inr": 7462.650000000051,
+      "buy_notional": 8175058.299999998,
+      "mean_ticket": 16717.910633946827,
+      "actual_cost_bp": 47.88187099630373,
+      "break_even_cost_bp": -13.520637522548338
+    },
+    "FLOW-002-gross": {
+      "last_purchase": "2020-02-27",
+      "dp_inr": 0.0,
+      "buy_notional": 11214426.750000002,
+      "mean_ticket": 18058.65821256039,
+      "actual_cost_bp": 0.0,
+      "break_even_cost_bp": -46.81233483468072
+    },
+    "FLOW-002-stress": {
+      "last_purchase": "2018-10-04",
+      "dp_inr": 5637.190000000033,
+      "buy_notional": 6293799.6499999985,
+      "mean_ticket": 17010.26932432432,
+      "actual_cost_bp": 63.674664745453086,
+      "break_even_cost_bp": -21.759748898266857
+    },
+    "FLOW-002-strict": {
+      "last_purchase": "2019-05-13",
+      "dp_inr": 7324.590000000049,
+      "buy_notional": 8205664.599999994,
+      "mean_ticket": 17095.13458333332,
+      "actual_cost_bp": 47.67950851881484,
+      "break_even_cost_bp": -13.190643936385174
+    },
+    "FLOW-002-no-floor": {
+      "last_purchase": "2026-12-29",
+      "dp_inr": 25864.800000000225,
+      "buy_notional": 8907470.959999999,
+      "mean_ticket": 5267.575966883501,
+      "actual_cost_bp": 67.66076994679749,
+      "break_even_cost_bp": -43.18093224521729
+    },
+    "FLOW-002-reserve": {
+      "last_purchase": "2019-05-13",
+      "dp_inr": 7462.650000000051,
+      "buy_notional": 8175058.299999998,
+      "mean_ticket": 16717.910633946827,
+      "actual_cost_bp": 47.88187099630373,
+      "break_even_cost_bp": -13.520637522548338
+    },
+    "FLOW-002-delay": {
+      "last_purchase": "2019-01-28",
+      "dp_inr": 6388.070000000041,
+      "buy_notional": 7059862.3,
+      "mean_ticket": 16849.313365155132,
+      "actual_cost_bp": 47.782444620929425,
+      "break_even_cost_bp": -23.047545842360147
+    },
+    "FLOW-002-delay-gross": {
+      "last_purchase": "2020-03-20",
+      "dp_inr": 0.0,
+      "buy_notional": 11428812.799999993,
+      "mean_ticket": 17857.51999999999,
+      "actual_cost_bp": 0.0,
+      "break_even_cost_bp": -43.753713421572584
+    },
+    "FLOW-002-delay-stress": {
+      "last_purchase": "2018-10-08",
+      "dp_inr": 5498.350000000032,
+      "buy_notional": 6107208.649999999,
+      "mean_ticket": 16917.47548476454,
+      "actual_cost_bp": 63.728447449230764,
+      "break_even_cost_bp": -19.079665797892826
+    },
+    "FLOW-002-delay-strict": {
+      "last_purchase": "2019-01-23",
+      "dp_inr": 6234.670000000039,
+      "buy_notional": 7010969.099999999,
+      "mean_ticket": 17141.733740831292,
+      "actual_cost_bp": 47.626615358080386,
+      "break_even_cost_bp": -23.572561459442223
+    },
+    "FLOW-002-delay-no-floor": {
+      "last_purchase": "2026-12-23",
+      "dp_inr": 26831.610000000233,
+      "buy_notional": 8039248.260000003,
+      "mean_ticket": 4585.994443810612,
+      "actual_cost_bp": 71.95800559072875,
+      "break_even_cost_bp": -51.304361634429924
+    },
+    "FLOW-002-delay-reserve": {
+      "last_purchase": "2019-01-28",
+      "dp_inr": 6388.070000000041,
+      "buy_notional": 7059862.3,
+      "mean_ticket": 16849.313365155132,
+      "actual_cost_bp": 47.782444620929425,
+      "break_even_cost_bp": -23.047545842360147
+    }
+  }
+}

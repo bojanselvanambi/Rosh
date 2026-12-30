@@ -1,0 +1,702 @@
+{
+  "status": "RESEARCH ONLY",
+  "capital": 100000,
+  "audit": {
+    "bars": 4228756,
+    "with_prior_bands": 0,
+    "no_candidates": [
+      "2026-09-11"
+    ],
+    "issues": {
+      "uncertain opening band": 194029,
+      "review move": 791,
+      "review action": 523,
+      "wrong-year press replaced with index report and prior announcements": 1,
+      "delivery denominator mismatch": 5403
+    },
+    "sessions": 2477,
+    "first": "2016-12-30",
+    "last": "2026-12-29"
+  },
+  "index_nav": 338786.7331156556,
+  "portfolio": {
+    "FLOW-001": {
+      "end_nav": 49581.39519780131,
+      "net_return": -0.5041860480219869,
+      "last_buy": "2019-07-23",
+      "pending_claims": 0,
+      "worst_drawdown": -0.5762529594695762,
+      "costs": 35765.75480219875,
+      "turnover_rupees": 14968999.099999994,
+      "mean_invested": 0.1369191855632111,
+      "orders": {
+        "BUY": 440,
+        "SELL": 442,
+        "SMALL": 134,
+        "ACCRUE": 8,
+        "RIGHTS_UNUSED": 2,
+        "FRACTION": 2,
+        "CLAIM": 2,
+        "DELIVERED": 2
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 49581.39519780131,
+        "cash": 48663.94519780131,
+        "unsettled": 0.0,
+        "stocks": 0.0,
+        "dividends": 917.45,
+        "drawdown": -0.5734833229473163
+      }
+    },
+    "FLOW-001-gross": {
+      "end_nav": 145030.61000000004,
+      "net_return": 0.4503061000000004,
+      "last_buy": "2026-12-28",
+      "pending_claims": 0,
+      "worst_drawdown": -0.6123217465891737,
+      "costs": 0.0,
+      "turnover_rupees": 93245365.65999992,
+      "mean_invested": 0.5991219276781619,
+      "orders": {
+        "BUY": 2162,
+        "SELL": 2157,
+        "SMALL": 274,
+        "ACCRUE": 40,
+        "RIGHTS_UNUSED": 3,
+        "CARRY": 20,
+        "RESERVE": 2,
+        "MISS": 1
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 145030.61000000004,
+        "cash": 22565.87000000003,
+        "unsettled": 56083.25,
+        "stocks": 57598.35,
+        "dividends": 8783.14,
+        "drawdown": -0.3120784345868223
+      }
+    },
+    "FLOW-001-stress": {
+      "end_nav": 50092.01205624125,
+      "net_return": -0.49907987943758747,
+      "last_buy": "2018-09-27",
+      "pending_claims": 0,
+      "worst_drawdown": -0.5498921317080963,
+      "costs": 39142.88794375875,
+      "turnover_rupees": 12246061.24999999,
+      "mean_invested": 0.11039082474782658,
+      "orders": {
+        "BUY": 368,
+        "SELL": 368,
+        "SMALL": 2069,
+        "ACCRUE": 10,
+        "RIGHTS_UNUSED": 1,
+        "MISS": 1
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 50092.01205624125,
+        "cash": 48516.962056241246,
+        "unsettled": 0.0,
+        "stocks": 0.0,
+        "dividends": 1575.0499999999997,
+        "drawdown": -0.5484034559707933
+      }
+    },
+    "FLOW-001-strict": {
+      "end_nav": 49733.22102323879,
+      "net_return": -0.5026677897676122,
+      "last_buy": "2019-06-18",
+      "pending_claims": 0,
+      "worst_drawdown": -0.5776511039432052,
+      "costs": 34812.47897676119,
+      "turnover_rupees": 14611922.850000005,
+      "mean_invested": 0.1316492485208948,
+      "orders": {
+        "BUY": 423,
+        "SELL": 425,
+        "SMALL": 104,
+        "ACCRUE": 7,
+        "RIGHTS_UNUSED": 2,
+        "MISS": 2,
+        "FRACTION": 2,
+        "CLAIM": 2,
+        "DELIVERED": 2
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 49733.22102323879,
+        "cash": 48977.77102323879,
+        "unsettled": 0.0,
+        "stocks": 0.0,
+        "dividends": 755.45,
+        "drawdown": -0.5721772635615723
+      }
+    },
+    "FLOW-001-no-floor": {
+      "end_nav": 13799.835253841853,
+      "net_return": -0.8620016474615815,
+      "last_buy": "2026-12-24",
+      "pending_claims": 0,
+      "worst_drawdown": -0.8929097794923188,
+      "costs": 91367.16474615806,
+      "turnover_rupees": 29927249.039999954,
+      "mean_invested": 0.5108960327565624,
+      "orders": {
+        "BUY": 2198,
+        "SELL": 2194,
+        "SMALL": 264,
+        "ACCRUE": 52,
+        "RESERVE": 2,
+        "RIGHTS_UNUSED": 1,
+        "CARRY": 17
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 13799.835253841853,
+        "cash": 6832.835625502453,
+        "unsettled": 3283.3196283394,
+        "stocks": 744.1800000000001,
+        "dividends": 2939.5,
+        "drawdown": -0.8929097794923188
+      }
+    },
+    "FLOW-001-reserve": {
+      "end_nav": 50012.88022384632,
+      "net_return": -0.4998711977615369,
+      "last_buy": "2019-06-17",
+      "pending_claims": 0,
+      "worst_drawdown": -0.5320558292444452,
+      "costs": 23990.56977615373,
+      "turnover_rupees": 9924247.8,
+      "mean_invested": 0.09783436712007824,
+      "orders": {
+        "BUY": 313,
+        "SELL": 312,
+        "SMALL": 2125,
+        "ACCRUE": 6,
+        "RESERVE": 1,
+        "MISS": 1
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 50012.88022384632,
+        "cash": 49405.43022384632,
+        "unsettled": 0.0,
+        "stocks": 0.0,
+        "dividends": 607.45,
+        "drawdown": -0.5307390997156831
+      }
+    },
+    "Volume": {
+      "end_nav": 47754.412637728754,
+      "net_return": -0.5224558736227125,
+      "last_buy": "2018-09-21",
+      "pending_claims": 0,
+      "worst_drawdown": -0.6269517826677079,
+      "costs": 27703.187362271285,
+      "turnover_rupees": 11485318.199999992,
+      "mean_invested": 0.10834210535465781,
+      "orders": {
+        "BUY": 358,
+        "SELL": 357,
+        "SMALL": 70,
+        "ACCRUE": 13,
+        "RESERVE": 1
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 47754.412637728754,
+        "cash": 46303.412637728754,
+        "unsettled": 0.0,
+        "stocks": 0.0,
+        "dividends": 1451.0,
+        "drawdown": -0.6177380313817054
+      }
+    },
+    "Volume-gross": {
+      "end_nav": 48498.34999999996,
+      "net_return": -0.5150165000000004,
+      "last_buy": "2019-07-30",
+      "pending_claims": 0,
+      "worst_drawdown": -0.6365098393806379,
+      "costs": 0.0,
+      "turnover_rupees": 18749563.69999998,
+      "mean_invested": 0.16002617545588205,
+      "orders": {
+        "BUY": 528,
+        "SELL": 527,
+        "SMALL": 96,
+        "ACCRUE": 14,
+        "RESERVE": 1
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 48498.34999999996,
+        "cash": 46635.69999999996,
+        "unsettled": 0.0,
+        "stocks": 0.0,
+        "dividends": 1862.65,
+        "drawdown": -0.6336465195612979
+      }
+    },
+    "Volume-stress": {
+      "end_nav": 49216.75686666123,
+      "net_return": -0.5078324313333877,
+      "last_buy": "2018-07-11",
+      "pending_claims": 0,
+      "worst_drawdown": -0.6001346640202614,
+      "costs": 33096.2931333387,
+      "turnover_rupees": 10301605.9,
+      "mean_invested": 0.09696331103600091,
+      "orders": {
+        "BUY": 322,
+        "SELL": 321,
+        "SMALL": 59,
+        "ACCRUE": 9,
+        "RESERVE": 1
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 49216.75686666123,
+        "cash": 48167.60686666123,
+        "unsettled": 0.0,
+        "stocks": 0.0,
+        "dividends": 1049.15,
+        "drawdown": -0.5975624637788124
+      }
+    },
+    "Volume-strict": {
+      "end_nav": 47832.01013468374,
+      "net_return": -0.5216798986531626,
+      "last_buy": "2018-09-21",
+      "pending_claims": 0,
+      "worst_drawdown": -0.6263306343736039,
+      "costs": 27637.28986531628,
+      "turnover_rupees": 11459248.899999991,
+      "mean_invested": 0.1080104294366372,
+      "orders": {
+        "BUY": 357,
+        "SELL": 356,
+        "SMALL": 69,
+        "ACCRUE": 13,
+        "RESERVE": 1,
+        "MISS": 2
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 47832.01013468374,
+        "cash": 46381.01013468374,
+        "unsettled": 0.0,
+        "stocks": 0.0,
+        "dividends": 1451.0,
+        "drawdown": -0.6171168830876013
+      }
+    },
+    "Volume-no-floor": {
+      "end_nav": 4387.846451045571,
+      "net_return": -0.9561215354895443,
+      "last_buy": "2026-12-28",
+      "pending_claims": 0,
+      "worst_drawdown": -0.962341928567013,
+      "costs": 76003.86354895435,
+      "turnover_rupees": 22934492.840000045,
+      "mean_invested": 0.48803060505676066,
+      "orders": {
+        "BUY": 2075,
+        "SELL": 2070,
+        "SMALL": 393,
+        "ACCRUE": 40,
+        "RESERVE": 3,
+        "CARRY": 4,
+        "FRACTION": 1
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 4387.846451045571,
+        "cash": 264.6808422352708,
+        "unsettled": 1476.4956088103,
+        "stocks": 996.97,
+        "dividends": 1649.7000000000003,
+        "drawdown": -0.962341928567013
+      }
+    },
+    "Volume-reserve": {
+      "end_nav": 47754.412637728754,
+      "net_return": -0.5224558736227125,
+      "last_buy": "2018-09-21",
+      "pending_claims": 0,
+      "worst_drawdown": -0.6269517826677079,
+      "costs": 27703.187362271285,
+      "turnover_rupees": 11485318.199999992,
+      "mean_invested": 0.10834210535465781,
+      "orders": {
+        "BUY": 358,
+        "SELL": 357,
+        "SMALL": 70,
+        "ACCRUE": 13,
+        "RESERVE": 1
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 47754.412637728754,
+        "cash": 46303.412637728754,
+        "unsettled": 0.0,
+        "stocks": 0.0,
+        "dividends": 1451.0,
+        "drawdown": -0.6177380313817054
+      }
+    },
+    "FLOW-002": {
+      "end_nav": 49803.09130921378,
+      "net_return": -0.5019690869078622,
+      "last_buy": "2019-05-13",
+      "pending_claims": 0,
+      "worst_drawdown": -0.5927844767707535,
+      "costs": 39143.7086907862,
+      "turnover_rupees": 16338003.65000001,
+      "mean_invested": 0.15110804833426014,
+      "orders": {
+        "BUY": 489,
+        "SELL": 489,
+        "SMALL": 89,
+        "ACCRUE": 11,
+        "FRACTION": 1
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 49803.09130921378,
+        "cash": 48743.34130921378,
+        "unsettled": 0.0,
+        "stocks": 0.0,
+        "dividends": 1059.75,
+        "drawdown": -0.5889748554972138
+      }
+    },
+    "FLOW-002-gross": {
+      "end_nav": 47502.649999999965,
+      "net_return": -0.5249735000000004,
+      "last_buy": "2020-02-27",
+      "pending_claims": 0,
+      "worst_drawdown": -0.6565722503850433,
+      "costs": 0.0,
+      "turnover_rupees": 22374531.2,
+      "mean_invested": 0.1934185837671475,
+      "orders": {
+        "BUY": 621,
+        "SELL": 621,
+        "SMALL": 134,
+        "ACCRUE": 17
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 47502.649999999965,
+        "cash": 45677.69999999997,
+        "unsettled": 0.0,
+        "stocks": 0.0,
+        "dividends": 1824.95,
+        "drawdown": -0.6539155630224676
+      }
+    },
+    "FLOW-002-stress": {
+      "end_nav": 46229.291731120036,
+      "net_return": -0.5377070826887996,
+      "last_buy": "2018-10-04",
+      "pending_claims": 0,
+      "worst_drawdown": -0.5990517878457218,
+      "costs": 40075.558268879984,
+      "turnover_rupees": 12573184.899999999,
+      "mean_invested": 0.11355670719540144,
+      "orders": {
+        "BUY": 370,
+        "SELL": 370,
+        "SMALL": 61,
+        "ACCRUE": 8,
+        "FRACTION": 1
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 46229.291731120036,
+        "cash": 45510.041731120036,
+        "unsettled": 0.0,
+        "stocks": 0.0,
+        "dividends": 719.25,
+        "drawdown": -0.5990517878457217
+      }
+    },
+    "FLOW-002-strict": {
+      "end_nav": 50051.99448017625,
+      "net_return": -0.49948005519823757,
+      "last_buy": "2019-05-13",
+      "pending_claims": 0,
+      "worst_drawdown": -0.5909759000544376,
+      "costs": 39124.205519823714,
+      "turnover_rupees": 16399135.899999993,
+      "mean_invested": 0.14840388996154344,
+      "orders": {
+        "BUY": 480,
+        "SELL": 480,
+        "SMALL": 1928,
+        "ACCRUE": 12,
+        "FRACTION": 2,
+        "MISS": 10
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 50051.99448017625,
+        "cash": 48682.49448017625,
+        "unsettled": 0.0,
+        "stocks": 0.0,
+        "dividends": 1369.5,
+        "drawdown": -0.5869206564681442
+      }
+    },
+    "FLOW-002-no-floor": {
+      "end_nav": 1268.0756567660064,
+      "net_return": -0.9873192434323399,
+      "last_buy": "2026-12-29",
+      "pending_claims": 0,
+      "worst_drawdown": -0.9884522202515758,
+      "costs": 60268.63434323393,
+      "turnover_rupees": 17775223.400000017,
+      "mean_invested": 0.3932568681077379,
+      "orders": {
+        "BUY": 1691,
+        "SMALL": 739,
+        "SELL": 1689,
+        "RESERVE": 1,
+        "ACCRUE": 20,
+        "FRACTION": 1,
+        "RIGHTS_UNUSED": 1
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 1268.0756567660064,
+        "cash": 12.84565676600618,
+        "unsettled": 0.0,
+        "stocks": 63.63,
+        "dividends": 1191.6000000000001,
+        "drawdown": -0.9884522202515758
+      }
+    },
+    "FLOW-002-reserve": {
+      "end_nav": 49803.09130921378,
+      "net_return": -0.5019690869078622,
+      "last_buy": "2019-05-13",
+      "pending_claims": 0,
+      "worst_drawdown": -0.5927844767707535,
+      "costs": 39143.7086907862,
+      "turnover_rupees": 16338003.65000001,
+      "mean_invested": 0.15110804833426014,
+      "orders": {
+        "BUY": 489,
+        "SELL": 489,
+        "SMALL": 89,
+        "ACCRUE": 11,
+        "FRACTION": 1
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 49803.09130921378,
+        "cash": 48743.34130921378,
+        "unsettled": 0.0,
+        "stocks": 0.0,
+        "dividends": 1059.75,
+        "drawdown": -0.5889748554972138
+      }
+    },
+    "FLOW-002-delay": {
+      "end_nav": 49995.00206188624,
+      "net_return": -0.5000499793811376,
+      "last_buy": "2019-01-28",
+      "pending_claims": 0,
+      "worst_drawdown": -0.551395157830679,
+      "costs": 33733.747938113745,
+      "turnover_rupees": 14102494.849999994,
+      "mean_invested": 0.09920822717364632,
+      "orders": {
+        "BUY": 419,
+        "SMALL": 93,
+        "SELL": 419,
+        "ACCRUE": 7
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 49995.00206188624,
+        "cash": 49036.50206188624,
+        "unsettled": 0.0,
+        "stocks": 0.0,
+        "dividends": 958.5,
+        "drawdown": -0.5483099550502415
+      }
+    },
+    "FLOW-002-delay-gross": {
+      "end_nav": 49994.699999999975,
+      "net_return": -0.5000530000000003,
+      "last_buy": "2020-03-20",
+      "pending_claims": 0,
+      "worst_drawdown": -0.6046469973512497,
+      "costs": 0.0,
+      "turnover_rupees": 22806150.20000001,
+      "mean_invested": 0.1507803987381159,
+      "orders": {
+        "BUY": 640,
+        "SMALL": 132,
+        "SELL": 640,
+        "ACCRUE": 12
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 49994.699999999975,
+        "cash": 48524.59999999998,
+        "unsettled": 0.0,
+        "stocks": 0.0,
+        "dividends": 1470.1,
+        "drawdown": -0.6046469973512497
+      }
+    },
+    "FLOW-002-delay-stress": {
+      "end_nav": 49427.35744869873,
+      "net_return": -0.5057264255130127,
+      "last_buy": "2018-10-08",
+      "pending_claims": 0,
+      "worst_drawdown": -0.5387108298732154,
+      "costs": 38920.29255130125,
+      "turnover_rupees": 12202118.949999988,
+      "mean_invested": 0.08540672589358096,
+      "orders": {
+        "BUY": 361,
+        "SMALL": 75,
+        "SELL": 361,
+        "ACCRUE": 5
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 49427.35744869873,
+        "cash": 48781.35744869873,
+        "unsettled": 0.0,
+        "stocks": 0.0,
+        "dividends": 646.0,
+        "drawdown": -0.5387108298732154
+      }
+    },
+    "FLOW-002-delay-strict": {
+      "end_nav": 50082.477138691276,
+      "net_return": -0.4991752286130873,
+      "last_buy": "2019-01-23",
+      "pending_claims": 0,
+      "worst_drawdown": -0.5604934628349342,
+      "costs": 33390.87286130869,
+      "turnover_rupees": 14004794.550000018,
+      "mean_invested": 0.09688687677548932,
+      "orders": {
+        "BUY": 409,
+        "SMALL": 2002,
+        "SELL": 409,
+        "MISS": 11,
+        "ACCRUE": 5
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 50082.477138691276,
+        "cash": 49465.477138691276,
+        "unsettled": 0.0,
+        "stocks": 0.0,
+        "dividends": 617.0,
+        "drawdown": -0.5604934628349342
+      }
+    },
+    "FLOW-002-delay-no-floor": {
+      "end_nav": 906.3228761661791,
+      "net_return": -0.9909367712383382,
+      "last_buy": "2026-12-23",
+      "pending_claims": 0,
+      "worst_drawdown": -0.9910053105315155,
+      "costs": 57848.82712383366,
+      "turnover_rupees": 16036482.489999942,
+      "mean_invested": 0.3123982524339601,
+      "orders": {
+        "BUY": 1753,
+        "SELL": 1752,
+        "SMALL": 676,
+        "RESERVE": 1,
+        "ACCRUE": 16,
+        "FRACTION": 1,
+        "RIGHTS_UNUSED": 1
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 906.3228761661791,
+        "cash": 8.338215966639126,
+        "unsettled": 128.80466019954,
+        "stocks": 0.0,
+        "dividends": 769.18,
+        "drawdown": -0.9910053105315155
+      }
+    },
+    "FLOW-002-delay-reserve": {
+      "end_nav": 49995.00206188624,
+      "net_return": -0.5000499793811376,
+      "last_buy": "2019-01-28",
+      "pending_claims": 0,
+      "worst_drawdown": -0.551395157830679,
+      "costs": 33733.747938113745,
+      "turnover_rupees": 14102494.849999994,
+      "mean_invested": 0.09920822717364632,
+      "orders": {
+        "BUY": 419,
+        "SMALL": 93,
+        "SELL": 419,
+        "ACCRUE": 7
+      },
+      "last": {
+        "day": "2026-12-29",
+        "nav": 49995.00206188624,
+        "cash": 49036.50206188624,
+        "unsettled": 0.0,
+        "stocks": 0.0,
+        "dividends": 958.5,
+        "drawdown": -0.5483099550502415
+      }
+    }
+  },
+  "opportunities": {
+    "FLOW-001": {
+      "candidates": 125298,
+      "left_ok": 37615,
+      "right_ok": 37766,
+      "valid": 38078,
+      "unmatched": 87125,
+      "event": 2630,
+      "right_small": 323,
+      "left_small": 499,
+      "left_unresolved": 43,
+      "unresolved": 95,
+      "left_miss": 6,
+      "right_late": 27,
+      "right_unresolved": 52,
+      "left_late": 10,
+      "right_miss": 5
+    },
+    "FLOW-002": {
+      "candidates": 45758,
+      "left_ok": 45348,
+      "right_ok": 45344,
+      "valid": 45690,
+      "left_small": 317,
+      "right_small": 321,
+      "left_unresolved": 62,
+      "right_unresolved": 67,
+      "unresolved": 68,
+      "left_miss": 9,
+      "right_miss": 4,
+      "event": 1564,
+      "left_late": 21,
+      "right_late": 21,
+      "left_censored": 1,
+      "right_censored": 1
+    }
+  }
+}

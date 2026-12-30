@@ -1,0 +1,22 @@
+{
+  "1": {
+    "eligible": 1212592,
+    "unresolved": 356
+  },
+  "5": {
+    "eligible": 1192593,
+    "unresolved": 1735
+  },
+  "10": {
+    "eligible": 1167594,
+    "unresolved": 3377
+  },
+  "20": {
+    "eligible": 1117596,
+    "unresolved": 6460
+  },
+  "60": {
+    "eligible": 921915,
+    "unresolved": 16194
+  }
+}

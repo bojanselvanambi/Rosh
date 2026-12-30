@@ -1,0 +1,38 @@
+{
+  "commit": "54feace102fb6bcf24cd80138b734bb04cc20af8",
+  "capital": 100000,
+  "net": {
+    "end_nav": 1980.7522999301698,
+    "net_return": -0.9801924770006983,
+    "worst_drawdown": -0.980364398257333,
+    "costs": 98063.60603340366,
+    "orders": {
+      "BUY": 6156,
+      "MISS": 117994,
+      "SELL": 6153,
+      "CARRY": 6640
+    },
+    "open_value": 299.95000000000005,
+    "stale_value": 299.95000000000005,
+    "stale_dates": 2399,
+    "mean_invested": 0.11600748854289046,
+    "index_return": 2.387867331156556
+  },
+  "gross": {
+    "end_nav": 113899.02833333696,
+    "net_return": 0.1389902833333696,
+    "worst_drawdown": -0.199498368155976,
+    "costs": 0.0,
+    "orders": {
+      "BUY": 29708,
+      "MISS": 81157,
+      "SELL": 29669,
+      "CARRY": 16227
+    },
+    "open_value": 24268.97,
+    "stale_value": 2884.15,
+    "stale_dates": 2399,
+    "mean_invested": 0.1952069806308695,
+    "index_return": 2.387867331156556
+  }
+}

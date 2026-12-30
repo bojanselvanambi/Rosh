@@ -169,6 +169,8 @@ def main():
     parser.add_argument("--rules", default="rules.json")
     parser.add_argument("--name", default="trial")
     args = parser.parse_args()
+    if args.mode == "paper":
+        parser.error("Paper promotion disabled on the v2 research branch. See PROTOCOL.md")
     if not args.name.replace("-", "").isalnum():
         raise ValueError("Use a short alphanumeric experiment name")
     build()
