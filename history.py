@@ -12,7 +12,7 @@ from zipfile import ZipFile
 from archive import ROOT, RAW, unzip, candidates, download, sources
 from warehouse import read_csv, press_member, normalize, overrides
 
-STAGE = Path("data/decade")
+STAGE = Path("data/rosh2")
 SECTORS = ["Nifty IT", "Nifty Bank", "Nifty Realty", "Nifty Infra", "Nifty Energy",
            "Nifty FMCG", "Nifty Pharma", "Nifty Auto", "Nifty Metal", "Nifty Media",
            "Nifty Fin Service"]
@@ -73,7 +73,7 @@ def recover_press(day, prior):
     levels = [close - float(market["Points Change"]), close]
     levels.extend(float(idx.get(n.upper(), {}).get("Closing Index Value", 0)) for n in SECTORS)
     with ZipFile(io.BytesIO(verified(prior, "press.zip"))) as z:
-        return press_member(z,"bc",prior), levels
+        return press_member(z,"bc",prior), levels, float(market["Open Index Value"])
 
 
 def press(day):
@@ -88,24 +88,38 @@ def press(day):
     for name in SECTORS:
         r = idx.get(name.upper())
         levels.append(float(r[8]) if r else 0)
-    return text, levels
+    return text, levels, float(market[5])
 
 
 def inputs(day, prior, issues):
     if day == "2018-01-02":
         issues.append((day,"NIFTY500","wrong-year press replaced with index report and prior announcements"))
-        text, levels = recover_press(day, prior)
+        text, levels, opening = recover_press(day, prior)
     else:
-        text, levels = press(day)
+        text, levels, opening = press(day)
     data = (levels[1], deliveries(day, verified(day, "delivery.dat")), text, quotes(day, verified(day, "bhav.zip")))
-    return data, levels
+    return data, levels, opening
+
+
+def prior_bands(prior):
+    if not prior or not (ROOT/prior/"bands.csv").exists():
+        return {}
+    result = {}
+    for row in csv.reader(io.StringIO(verified(prior,"bands.csv").decode("latin1"))):
+        if len(row) >= 4 and row[1].strip() == "EQ":
+            value = row[3].strip()
+            if value == "No Band":
+                result[row[0].strip()] = 0.
+            elif value in {"2","5","10","20"}:
+                result[row[0].strip()] = float(value)/100
+    return result
 
 
 def stage(days):
     STAGE.mkdir(parents=True, exist_ok=True)
     identities, prior, ref = {}, {}, overrides("reference.csv")
     failures = []
-    with (STAGE/"bars.tmp").open("w") as bars, (STAGE/"indices.tmp").open("w") as idx, (STAGE/"issues.tmp").open("w") as log:
+    with (STAGE/"bars.tmp").open("w") as bars, (STAGE/"indices.tmp").open("w") as idx, (STAGE/"issues.tmp").open("w") as log, (STAGE/"band_coverage.tmp").open("w") as coverage:
         out = csv.writer(bars, delimiter="\t", lineterminator="\n")
         log_writer = csv.writer(log)
         log_writer.writerow(["day", "symbol", "reason"])
@@ -114,8 +128,9 @@ def stage(days):
         for i, day in enumerate(days):
             try:
                 issues = []
-                data, levels = inputs(day, last_day, issues)
-                rows = list(normalize(day, ref, issues, identities, prior, data, previous_notice))
+                data, levels, opening = inputs(day, last_day, issues)
+                bands = prior_bands(last_day)
+                rows = list(normalize(day, ref, issues, identities, prior, data, previous_notice,bands))
                 previous_notice = data[2]
                 if len(rows) < 500:
                     raise ValueError("Insufficient equity bars")
@@ -123,12 +138,17 @@ def stage(days):
                     issues.append((day,"NIFTY500",f"index discontinuity {previous} vs {levels[0]}"))
                 previous = levels[1]
                 last_day = day
-                for row in rows:
+                unresolved = {s for _,s,msg in issues if msg.startswith("review action")}
+                print(day, len(rows), sum(r[2] in bands for r in rows), opening, sep="\t", file=coverage)
+                for j,row in enumerate(rows):
                     key, close, factor, div = row[1], row[7], row[12], row[13]
                     if key in marks:
                         change = (close + div)*factor/marks[key] - 1
                         if abs(change) > .25:
                             issues.append((day,row[2],f"review move {change:.4f}"))
+                    if row[2] in unresolved or (factor != 1 and key in marks and abs(change) > .25):
+                        # Unknown economics: break rolling history and tag the holding, never infer a ratio.
+                        rows[j] = (*row[:9], -1, *row[10:15], 2)
                 marks = {row[1]:row[7] for row in rows}
                 out.writerows(rows)
                 log_writer.writerows(issues)
@@ -145,6 +165,7 @@ def stage(days):
         raise ValueError(f"Resolve {len(failures)} failures before replay.")
     for name in ("bars", "indices", "issues"):
         (STAGE / (name+".tmp")).replace(STAGE / (name + (".csv" if name=="issues" else ".tsv")))
+    (STAGE/"band_coverage.tmp").replace(STAGE/"band_coverage.tsv")
 
 
 def calendar():

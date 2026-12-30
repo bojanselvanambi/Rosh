@@ -61,7 +61,9 @@ def adjustment(purpose):
         if other:
             return factor * other[0], other[1] / factor
         return None
-    parts = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", purpose)]
+    # "RE .75" is fractional. In "RS.75" the dot terminates the currency abbreviation.
+    numeric = re.sub(r"(RS|RE)\.(?=\d)", r"\1 ", purpose)
+    parts = [float(x) for x in re.findall(r"\d+(?:\.\d+)?|\.\d+", numeric)]
     if purpose.startswith(("FVSPLT", "FV SPL", "CNSLDATN", "SPLIT", "FV SPLIT", "CONSOL")) and len(parts) == 2 and min(parts)>0:
         return parts[0] / parts[1], 0
     if (("DIV" in purpose or "INTDV" in purpose) and parts and len(parts) <= 3
@@ -126,7 +128,7 @@ def daily_inputs(day):
     return benchmark, delivery, actions, read_csv(unzip(raw["bhav.zip"]))
 
 
-def normalize(day, ref, issues, identities, prior, inputs=None, previous_notice=None):
+def normalize(day, ref, issues, identities, prior, inputs=None, previous_notice=None, bands=None):
     benchmark, delivery, text, quotes = inputs or daily_inputs(day)
     pending = []
     actions = action_rows(text, day, pending)
@@ -181,11 +183,16 @@ def normalize(day, ref, issues, identities, prior, inputs=None, previous_notice=
             raise ValueError(f"Invalid price or size {day} {symbol}")
         if block not in (0, 1) or event not in (0, 1) or dividend < 0:
             raise ValueError(f"Invalid reference data {day} {symbol}")
-        # Proxies only. An open at a common upper band may be inaccessible.
-        prev = number(row["PrvsClsgPric"])
-        upper = any(abs(op - prev * (1 + x)) <= .05 for x in (.02, .05, .10, .20))
-        lower = close == low and any(abs(close - prev * (1 - x)) <= .05 for x in (.02, .05, .10, .20))
-        flags = 3 if block else int(upper) + 2 * int(lower or high == low)
+        prev = number(row["PrvsClsgPric"]) / split
+        band = (bands or {}).get(symbol)
+        # Only opening information can prevent an entry. Unknown bands are stress-tested separately.
+        upper = band and op >= prev * (1 + band) - .05
+        lower = band and close == low and close <= prev * (1 - band) + .05
+        upper = bool(upper)
+        uncertain = band is None and any(abs(op-prev*(1+x)) <= .05 for x in (.02,.05,.10,.20))
+        if uncertain:
+            issues.append((day, symbol, "uncertain opening band"))
+        flags = 3 if block else int(upper) + 2 * int(lower or high == low) + 4 * int(uncertain)
         yield (day, key, symbol, sector, *values, vol, pct, turnover, benchmark,
                split, dividend, flags, event)
     if len(seen) < 500:

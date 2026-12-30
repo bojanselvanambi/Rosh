@@ -42,6 +42,9 @@ def download(day, name, relative):
                 with ZipFile(io.BytesIO(data)) as z:
                     if not z.namelist():
                         raise ValueError("Empty zip")
+            elif name == "bands.csv":
+                if b"Band" not in data.splitlines()[0]:
+                    raise ValueError("Invalid band file")
             elif name == "index.csv":
                 if not data.startswith(b"Index Name"):
                     raise ValueError("Invalid index file")
@@ -57,8 +60,8 @@ def download(day, name, relative):
             tmp.replace(dest.with_suffix(".json"))
             return
         except Exception as e:
-            if isinstance(e, HTTPError) and e.code == 404:
-                return "404"
+            if isinstance(e, HTTPError) and e.code in (403,404,429):
+                return str(e.code)
             if attempt == 2:
                 return str(e)
             time.sleep(2**attempt)

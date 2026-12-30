@@ -1,6 +1,8 @@
 day,isin,known,id,sector,split,dividend,blocked,event,source
 2018-06-26,INE111A01017,2018-06-20,,,2,0,,1,https://www.msei.in/SX-Content/Circulars/2018/June/Circular-6458.pdf
 2022-08-26,INE111Q01013,2022-08-11,,,5,0,,1,https://nsearchives.nseindia.com/content/circulars/CML53268.pdf
+2022-08-29,INE00Z501011,2022-08-26,,,1,0,,1,https://archives.nseindia.com/content/circulars/CML53446.pdf
+2022-08-30,INE00Z501029,2022-08-26,,,5,0,,1,https://archives.nseindia.com/content/circulars/CML53446.pdf
 2023-03-02,INE466L01038,2023-03-02,,,4,0,,1,NSE PR200123 and PR160223 and https://nsearchives.nseindia.com/corporate/360ONE_28072023203156_20230728SEintimationDisptachofNoticesigned.pdf
 2023-08-01,INE0BTI01029,2023-07-27,,,2,0,,1,NSE PR280623 and PR300623 and https://nsearchives.nseindia.com/corporate/KAMOPAINTS_02082023141029_Outcome.pdf
 2024-04-18,INE05ST01028,2024-04-08,,,10,0,,1,https://nsearchives.nseindia.com/content/circulars/CML61526.pdf

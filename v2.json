@@ -1,0 +1,22 @@
+{
+  "capital": 100000,
+  "daily_cap": 0.20,
+  "stock_cap": 0.20,
+  "sector_cap": 0.25,
+  "minimum_ticket": 10000,
+  "participation": 0.001,
+  "settlement_days": 2,
+  "start": "2016-12-30",
+  "end": "2026-12-29",
+  "holdout": "2024-01-01",
+  "warmup": 120,
+  "universe": 500,
+  "hold": 5,
+  "seed": "Rosh-2",
+  "flow002_delivery_below": 25,
+  "horizons": [1, 5, 10, 20, 60],
+  "factors": ["rdel", "delivery", "rvol", "excess", "location", "vol"],
+  "hurdle_bps": 10,
+  "minimum_days": 120,
+  "fees_source": "decade.json"
+}

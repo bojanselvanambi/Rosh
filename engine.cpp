@@ -46,7 +46,7 @@ struct Factors {
         if (names.empty()) return;
         string stamp;
         if (!(file >> stamp) || stamp != day) throw runtime_error("Index calendar mismatch");
-        vector<double> levels(names.size()), moves(names.size());
+        vector<double> levels(names.size()), moves(names.size(), NAN);
         for (size_t i = 0; i < names.size(); ++i) {
             if (!(file >> levels[i])) throw runtime_error("Missing index");
             if (!previous.empty() && previous[i] > 0 && levels[i] > 0)
@@ -62,7 +62,7 @@ struct Factors {
         double best = -INFINITY;
         size_t selected = 0;
         for (size_t k = 1; k < names.size(); ++k) {
-            double sumX = 0, sumY = 0, cross = 0, square = 0;
+            double sumX = 0, sumY = 0, cross = 0, square = 0, squareY = 0;
             for (int i = 0; i < 60; ++i) {
                 double x = returns[i][k] - returns[i][0];
                 double y = history[history.size()-60+i].ret - returns[i][0];
@@ -70,16 +70,18 @@ struct Factors {
                 sumY += y;
                 cross += x*y;
                 square += x*x;
+                squareY += y*y;
             }
             double variance = square - sumX*sumX/60;
-            if (variance <= 0) continue;
-            double score = (cross - sumX*sumY/60) / sqrt(variance);
+            double varianceY = squareY - sumY*sumY/60;
+            if (!(variance > 1e-15 && varianceY > 1e-15)) continue;
+            double score = (cross - sumX*sumY/60) / sqrt(variance*varianceY);
             if (score > best) {
                 best = score;
                 selected = k;
             }
         }
-        return names[selected];
+        return selected ? names[selected] : "UNKNOWN";
     }
 };
 
@@ -109,6 +111,9 @@ struct Feature {
     Bar bar;
     double liquidity, rvol, rdel, excess, vol;
     bool signal() const { return excess > 0 && rvol > 1 && rdel > 1; }
+    double location() const {
+        return bar.high == bar.low ? .5 : (bar.close-bar.low)/(bar.high-bar.low);
+    }
 };
 
 // Match before seeing any subsequent observations. Calipers limit extrapolation.
@@ -119,8 +124,10 @@ double distance(const Feature& a, const Feature& b) {
     double volume = abs(log(a.rvol / b.rvol)) / log(2.);
     double liquid = abs(log(a.liquidity / b.liquidity)) / log(4.);
     double risk = abs(a.vol - b.vol) / .015;
-    if (max({price, volume, liquid, risk}) > 1) return INFINITY;
-    return price*price + volume*volume + liquid*liquid + risk*risk;
+    double delivery = abs(a.bar.delivery-b.bar.delivery) / 15;
+    double location = abs(a.location()-b.location()) / .25;
+    if (max({price, volume, liquid, risk, delivery, location}) > 1) return INFINITY;
+    return price*price + volume*volume + liquid*liquid + risk*risk + delivery*delivery + location*location;
 }
 
 class Batcher {
@@ -132,7 +139,7 @@ class Batcher {
 public:
     Batcher(int warm, int size, const char* path) : factors(path), warmup(warm), limit(size) {
         if (warm < 60 || size < 1) throw runtime_error("invalid warmup or universe");
-        cout << "day\tid\tsymbol\tsector\tliquidity\trvol\trdel\texcess\tvol\tsignal\tcontrol\tevent\n"
+        cout << "day\tid\tsymbol\tsector\tliquidity\trvol\trdel\texcess\tvol\tsignal\tcontrol\tevent\tdelivery\tlocation\tret\n"
              << setprecision(14);
     }
 
@@ -152,8 +159,8 @@ public:
                     p.volume *= b.split;
                 }
             }
-            double ret = points.empty() ? 0 : (b.close + b.dividend) / points.back().close - 1;
-            if (int(points.size()) >= warmup && b.delivery >= 0 &&
+            double ret = points.empty() ? 0 : b.close / points.back().close - 1;
+            if (int(points.size()) >= warmup &&
                 none_of(points.end() - 20, points.end(), [](const Point& p) { return p.delivery < 0; })) {
                 double liquidity = hist.median(60, &Point::turnover);
                 double volume = hist.median(20, &Point::volume);
@@ -169,15 +176,21 @@ public:
             return a.bar.id < b.bar.id;
         });
         if (int(ranked.size()) > limit) ranked.resize(limit);
+        erase_if(ranked, [](const Feature& f){ return f.bar.delivery < 0 || f.bar.event == 2; });
         if (!factors.names.empty()) {
             for (auto& a : ranked) {
-                a.bar.sector = factors.group(histories.at(a.bar.id).points);
+                if (a.bar.sector == "UNKNOWN")
+                    a.bar.sector = factors.group(histories.at(a.bar.id).points);
             }
             factors.advance(bars.front().day);
         }
         for (const Bar& b : bars) {
             auto& points = histories.at(b.id).points;
-            double ret = points.empty() ? 0 : (b.close + b.dividend) / points.back().close - 1;
+            if (b.event == 2) {
+                points.clear();
+                continue;
+            }
+            double ret = points.empty() ? 0 : b.close / points.back().close - 1;
             points.push_back({b.volume, b.delivery, b.turnover, b.close, ret});
             if (int(points.size()) > warmup) points.pop_front();
         }
@@ -199,7 +212,8 @@ public:
             cout << a.bar.day << '\t' << a.bar.id << '\t' << a.bar.symbol << '\t'
                  << a.bar.sector << '\t' << a.liquidity << '\t' << a.rvol << '\t'
                  << a.rdel << '\t' << a.excess << '\t' << a.vol << '\t'
-                 << a.signal() << '\t' << match << '\t' << a.bar.event << '\n';
+                 << a.signal() << '\t' << match << '\t' << a.bar.event << '\t'
+                 << a.bar.delivery << '\t' << a.location() << '\t' << a.excess + (a.bar.index/priorIndex-1) << '\n';
         }
         priorIndex = bars.front().index;
         ++session;

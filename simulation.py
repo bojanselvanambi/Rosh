@@ -15,16 +15,17 @@ class Bar(NamedTuple):
     split: float
     dividend: float
     blocked: int
+    event: int = 0
 
 
 def load(path, days):
     market = {day: {} for day in days}
     with path.open() as source:
         for line in source:
-            day, key, symbol, sector, op, _, _, close, _, _, _, index, split, div, block, _ = line.split()
+            day, key, symbol, sector, op, _, _, close, _, _, _, index, split, div, block, event = line.split()
             if day in market:
                 market[day][key] = Bar(symbol, sector, float(op), float(close), float(index),
-                                       float(split), float(div), int(block))
+                                       float(split), float(div), int(block), int(event))
     for day, bars in market.items():
         if not bars:
             raise ValueError("Missing market " + day)
@@ -128,7 +129,9 @@ def study(cfg, market, days, signals, stress=1):
                                 control=signals[day][control]["symbol"], overnight=gap,
                                 flow=net if valid else None, peer=peer if valid else None,
                                 lift=net - peer if valid else None, status=status, peer_status=other,
-                                event=max(int(row["event"]), int(signals[day][control]["event"]))))
+                                event=max((market[d][k].event for k in (key,control)
+                                           for d in days[i:last+1] if k in market[d]),
+                                          default=0)))
     return records
 
 
